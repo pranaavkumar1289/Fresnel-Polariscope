@@ -1,0 +1,3 @@
+# Optical Puzzle Notes
+
+This game uses a simplified visual metaphor for a polariscope. The player rotates filter axes to match hidden stress directions. In a real crossed-polarizer setup, birefringent materials change polarization and produce characteristic light/dark patterns. This browser puzzle abstracts that behavior into target-angle checks and stylized stress lines; it is not a scientific simulation.
