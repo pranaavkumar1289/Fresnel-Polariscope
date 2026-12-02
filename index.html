@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07121e">
+  <meta name="description" content="Fresnel Polariscope — a rotating-filter lighthouse physics puzzle.">
+  <title>Fresnel Polariscope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fresnel Polariscope home"><span class="brand-mark">✦</span><span>FRESNEL <b>POLARISCOPE</b></span></a>
+      <div class="top-meta"><span class="status-dot"></span> OPTICAL FIELD LAB <span class="divider">/</span> <span id="levelTag">LEVEL 01</span></div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">COASTAL LENS EXPERIMENTS</p>
+        <h1>Find the <em>stress lines.</em></h1>
+        <p class="subhead">Rotate the cross-filters. Reveal the hidden strain in the glass.</p>
+      </div>
+      <div class="level-switch" aria-label="Choose level">
+        <button class="level-btn active" data-level="1">01 <span>First light</span></button>
+        <button class="level-btn" data-level="2">02 <span>Sea fog</span></button>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="playfield-wrap">
+        <div class="canvas-head"><span><i class="tiny-signal"></i> LIVE OPTICAL FEED</span><span id="sceneLabel">LIGHTHOUSE · CALM CONDITIONS</span></div>
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" aria-label="Interactive polariscope puzzle. Click a lens and rotate its filter to reveal bridge stress lines." tabindex="0"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="canvas-hint" id="canvasHint">SELECT A FILTER · ROTATE TO ALIGN</div>
+        </div>
+        <div class="canvas-foot"><span>POLARIZATION: <b id="polValue">0°</b></span><span>OPTICAL CLARITY <b id="clarityValue">100%</b></span><span id="stageStatus">SYSTEM READY</span></div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-title"><div><p class="eyebrow">CONTROL PANEL</p><h2>Filter alignment</h2></div><span class="panel-icon">⌁</span></div>
+        <div class="node-list" id="nodeList"></div>
+        <div class="angle-readout"><span>FILTER ROTATION</span><strong id="angleValue">0<span>°</span></strong></div>
+        <div class="rotation-control">
+          <input id="angleSlider" type="range" min="0" max="179" value="0" aria-label="Rotate selected filter">
+          <div class="range-labels"><span>0°</span><span>90°</span><span>180°</span></div>
+        </div>
+        <div class="rotate-buttons">
+          <button id="rotateLeft" class="rotate-btn" aria-label="Rotate counterclockwise">↶ <span>−5°</span></button>
+          <button id="rotateRight" class="rotate-btn" aria-label="Rotate clockwise">↷ <span>+5°</span></button>
+        </div>
+        <div class="target-card"><div class="target-icon">◎</div><div><span>STRESS LINE TARGET</span><strong id="targetValue">Hidden in glass</strong></div><span class="target-lock">LOCKED</span></div>
+        <div class="panel-note" id="panelNote">Match the filter angle to the bridge's hidden stress direction. Select each node to tune it.</div>
+        <button id="restartBtn" class="restart-btn">↻ <span>Restart level</span><kbd>R</kbd></button>
+      </aside>
+    </section>
+
+    <footer class="bottom-row">
+      <div class="objective"><span class="objective-mark">✧</span><div><span>MISSION OBJECTIVE</span><strong id="objectiveText">Align both filters to illuminate the bridge stress lines.</strong></div></div>
+      <div class="key-guide"><span><kbd>A</kbd><kbd>D</kbd> ROTATE</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> SELECT</span><span><kbd>R</kbd> RESTART</span></div>
+    </footer>
+  </main>
+
+  <div class="modal hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-card"><div class="result-symbol" id="resultSymbol">✦</div><p class="eyebrow" id="resultEyebrow">OPTICAL LOCK ACHIEVED</p><h2 id="resultTitle">Bridge revealed.</h2><p id="resultMessage">All stress lines are visible.</p><button id="nextBtn" class="primary-btn">Continue <span>→</span></button></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
