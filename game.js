@@ -115,7 +115,7 @@
     if(!state.last)state.last=ts;const dt=Math.min((ts-state.last)/1000,.05);state.last=ts;
     if(state.level===2&&!state.solved&&!state.lost){state.elapsed+=dt;state.remaining-=dt;if(state.remaining<=0)lose();}
     else if(!state.solved&&!state.lost)state.elapsed+=dt;
-    draw();requestAnimationFrame(frame);
+    draw();\n    if(state.level===2&&!state.solved&&!state.lost&&allAligned()&&beamHitsBridge())win();\n    requestAnimationFrame(frame);
   }
   canvas.addEventListener('click',e=>{
     const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
